@@ -1,0 +1,28 @@
+# ECH2O-SPAC (Intel oneAPI build) — build once, run against a persistent,
+# assignable data directory.
+#
+#   docker compose build          # compile ech2o with icpx (first time)
+#   docker compose up             # run ech2o /data/config.ini
+#   docker compose run --rm ech2o /data/other.ini
+#
+# Persistence & assigning the data dir:
+#   The host folder on the left of the ':' is mounted at /data inside the
+#   container. Everything the model reads and writes lives there, so results
+#   survive restarts. Point it anywhere by editing ./data below, or by creating
+#   a .env file next to this one with:  ECH2O_DATA=/srv/ech2o/run1
+
+services:
+  ech2o:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ech2o-oneapi:latest
+    container_name: ech2o-oneapi
+    volumes:
+      - "${ECH2O_DATA:-./data}:/data"
+    environment:
+      # Intel OpenMP honors OMP_NUM_THREADS. KMP_AFFINITY can pin threads for
+      # extra performance on a dedicated server, e.g. KMP_AFFINITY=granularity=fine,compact
+      - OMP_NUM_THREADS=${OMP_NUM_THREADS:-2}
+    # Override the config passed to the model without touching the image:
+    # command: ["/data/config.ini"]

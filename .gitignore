@@ -1,0 +1,15 @@
+# Build artifacts (image compiles from source)
+ech2o_spac_code/Release/**/*.o
+ech2o_spac_code/Release/**/*.d
+ech2o_spac_code/Release/ech2o
+ech2o_spac_code/Release/ech2o_spac*
+
+# Serialized sorted-grid cache (regenerated on first run)
+**/*.svf
+
+# Model outputs — keep the folder, ignore its contents
+data/Results/*
+!data/Results/.gitkeep
+
+# OS cruft
+**/.DS_Store

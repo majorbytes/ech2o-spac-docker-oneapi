@@ -1,0 +1,64 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margins=1in]{geometry}
+\usepackage[latin1]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\author{Marco Maneta}
+\begin{document}
+\section{Introduction}
+
+This paper describes the upgrades and additions to the original version of Ech2o as described in Maneta and Silverman \cite{maneta2013} 
+
+\section{Energy Balance}
+\subsection{Improvements to canopy energy balance}
+
+For each cell in the domain, the energy balance for the canopy is solved one time for each vegetation type included in the cell (P-1 times)
+
+\begin{equation}\label{eq:usablewater}
+\theta_{rt} = (\theta_1-\theta_r)f_{rt_1} + (\theta_2-\theta_r)f_{rt_2}+(\theta_3-\theta_r)f_{rt_3}
+\end{equation}
+
+where this that
+
+\begin{align}
+\sum_{p=1}^{P-1}\left( R_{nc[p]}+\rho_w\lambda_vE_{c[p]} + \rho_w\lambda_vTp_{c[p]}+H_{c[p]} \right)f_p = 0\label{eq:canopyenergybalance}\\
+\sum_{p=1}^{P-1}\left( \frac{(\theta_{rt[p]}^j - \theta_{rt})d_{rt}}{dt} - Tp_{c[p]} \right)f_p = 0\label{eq:canopywaterbalance}\\
+\sum_{p=1}^{P-1}\left( \frac{\psi_{ae}}{\left(\frac{\theta_{rt[p]}^t - \theta_r}{\eta - \theta_r}\right)^\lambda}  - \psi_{s[p]} \right)f_p = 0 \label{eq:canopysoilwatpot}\\
+\sum_{p=1}^{P-1}\left( \frac{g_{p[p]}\cdot LAI_{[p]}\cdot g_{sr}}{g_{p[p]}\cdot LAI_{[p]} + g_{sr}}(\psi_{l[p]} - \psi_{s[p]}) + Tp_{c[p]}\right)f_p = 0 \label{eq:canopyplantconductance}
+\end{align}
+
+For each vegetation type $p$,  \eqref{eq:canopyenergybalance}-\eqref{eq:canopyplantconductance} form a system of four equations in four unknowns ($Tp_c$, $\theta_{rt}$, $\psi_s$, and $\psi_l$) that is solved using an iterative Newton scheme. 
+
+Where this and that 
+
+\begin{align}\label{eq:deltausablewater}
+\theta_1^j = \theta_1 - \sum_{p=1}^{P-1}\left( Tp_{c[p]} * f_p * dt \frac{(\theta_1-\theta_r)f_{rt_1}}{d_{s1}*\theta_1} \right) \\
+\theta_2^j = \theta_2 - \sum_{p=1}^{P-1}\left( Tp_{c[p]} * f_p * dt \frac{(\theta_2-\theta_r)f_{rt_2}}{d_{s2}*\theta_2} \right) \\
+\theta_3^j = \theta_3 - \sum_{p=1}^{P-1}\left( Tp_{c[p]} * f_p * dt \frac{(\theta_3-\theta_r)f_{rt_3}}{d_{s3}*\theta_3} \right) \\
+\end{align}
+
+
+\section{Water Balance}
+\subsection{Vertical soil water redistribution}
+
+The improved version of the model uses a 3-layer description of the soil hydrology. 
+
+
+
+
+
+\subsection{Stream flow routing}
+
+The improved version of the model uses on 1-D nonlinear solution of hte kinematic wave 
+
+\begin{align}\label{eq:kinwave}
+\frac{\delta h}{\delta x} + \alpha \beta h_m^{\beta-1}\frac{\delta h}{\delta t} - q_{rtn} = 0
+\end{align}
+
+\section{Ecological Processes}
+\subsection{Plant hydraulics}
+
+\end{document}
+\bibliography{Upgrades}

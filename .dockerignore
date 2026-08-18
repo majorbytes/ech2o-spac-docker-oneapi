@@ -1,0 +1,22 @@
+# Keep the build context small and the build reproducible.
+
+# Version control
+ech2o_spac_code/.git
+**/.git
+
+# Stale build artifacts — force a clean compile inside the image
+ech2o_spac_code/Release/**/*.o
+ech2o_spac_code/Release/**/*.d
+ech2o_spac_code/Release/ech2o
+ech2o_spac_code/Release/ech2o_*
+**/*.svf
+
+# The model is built from source only; docs and sample data are not needed
+# in the image (the CaseStudy data is delivered under ./data instead).
+ech2o_spac_code/Documentation
+
+# The runtime data directory is bind-mounted, never baked into the image
+data/
+
+# OS cruft
+**/.DS_Store
